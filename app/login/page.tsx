@@ -22,6 +22,7 @@ export default function LoginPage() {
     );
 
     const data = await res.json();
+    localStorage.setItem("user", JSON.stringify(data.data.id))
 
     if (!res.ok) {
       alert(data.message || "Login failed");
